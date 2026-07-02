@@ -1,0 +1,376 @@
+openapi: 3.0.3
+info:
+  title: 'Laravel API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  - url: 'http://localhost:8000'
+tags:
+  - name: Endpoints
+    description: ''
+paths:
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  /api/register:
+    post:
+      summary: 'Register admin baru'
+      operationId: registerAdminBaru
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: architecto
+                username:
+                  type: string
+                  description: ''
+                  example: architecto
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: zbailey@example.net
+                password:
+                  type: string
+                  description: 'Must be at least 6 characters.'
+                  example: '-0pBNvYgxw'
+              required:
+                - name
+                - username
+                - email
+                - password
+      security: []
+  /api/login:
+    post:
+      summary: 'Login admin'
+      operationId: loginAdmin
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  description: 'Must be a valid email address.'
+                  example: gbailey@example.net
+                password:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - email
+                - password
+      security: []
+  /api/logout:
+    post:
+      summary: 'Logout admin'
+      operationId: logoutAdmin
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+  /api/admin/profile:
+    get:
+      summary: ''
+      operationId: getApiAdminProfile
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    put:
+      summary: ''
+      operationId: putApiAdminProfile
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                username:
+                  type: string
+                  description: ''
+                  example: null
+                email:
+                  type: string
+                  description: ''
+                  example: null
+      security: []
+  /api/admin/change-password:
+    post:
+      summary: ''
+      operationId: postApiAdminChangePassword
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                old_password:
+                  type: string
+                  description: ''
+                  example: architecto
+                new_password:
+                  type: string
+                  description: 'Must be at least 6 characters.'
+                  example: ngzmiyvdljnikhwaykcmyuwpwlvqwrsitcpscqldzsnrwt
+              required:
+                - old_password
+                - new_password
+      security: []
+  /api/users:
+    get:
+      summary: 'Display all jamaah (users)'
+      operationId: displayAllJamaahusers
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: 'Store a newly created jamaah (user)'
+      operationId: storeANewlyCreatedJamaahuser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: architecto
+                nik:
+                  type: string
+                  description: 'Must be 16 digits.'
+                  example: '8225697757449171'
+                wa:
+                  type: string
+                  description: 'Must be between 10 and 15 digits.'
+                  example: '1374491716806'
+                paket:
+                  type: string
+                  description: ''
+                  example: umroh
+                  enum:
+                    - haji
+                    - umroh
+                status_dokumen:
+                  type: string
+                  description: ''
+                  example: lengkap
+                  enum:
+                    - kurang
+                    - pending
+                    - lengkap
+                status_bayar:
+                  type: string
+                  description: ''
+                  example: belum
+                  enum:
+                    - belum
+                    - dp
+                    - lunas
+                tanggal_keberangkatan:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-06-24T05:46:07'
+                tanggal_pulang:
+                  type: string
+                  description: 'Must be a valid date. Must be a date after <code>tanggal_keberangkatan</code>.'
+                  example: '2052-07-17'
+              required:
+                - name
+                - nik
+                - wa
+                - paket
+                - status_dokumen
+                - status_bayar
+                - tanggal_keberangkatan
+                - tanggal_pulang
+      security: []
+  '/api/users/{id}':
+    get:
+      summary: 'Display the specified jamaah (user)'
+      operationId: displayTheSpecifiedJamaahuser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+    put:
+      summary: 'Update the specified jamaah (user)'
+      operationId: updateTheSpecifiedJamaahuser
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: ''
+                  example: architecto
+                nik:
+                  type: string
+                  description: ''
+                  example: null
+                wa:
+                  type: string
+                  description: 'Must be between 10 and 15 digits.'
+                  example: '1374491716806'
+                paket:
+                  type: string
+                  description: ''
+                  example: umroh
+                  enum:
+                    - haji
+                    - umroh
+                status_dokumen:
+                  type: string
+                  description: ''
+                  example: lengkap
+                  enum:
+                    - kurang
+                    - pending
+                    - lengkap
+                status_bayar:
+                  type: string
+                  description: ''
+                  example: dp
+                  enum:
+                    - belum
+                    - dp
+                    - lunas
+                tanggal_keberangkatan:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-06-24T05:46:07'
+                tanggal_pulang:
+                  type: string
+                  description: 'Must be a valid date. Must be a date after <code>tanggal_keberangkatan</code>.'
+                  example: '2052-07-17'
+      security: []
+    delete:
+      summary: ''
+      operationId: deleteApiUsersId
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the user.'
+        example: architecto
+        required: true
+        schema:
+          type: string
